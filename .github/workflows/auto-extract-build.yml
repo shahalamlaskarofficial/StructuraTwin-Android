@@ -19,7 +19,7 @@ jobs:
       - name: Extract StructuraTwin-Android-GitHub.zip
         run: |
           if [ -f "StructuraTwin-Android-GitHub.zip" ]; then
-            unzip -o StructuraTwin-Android-GitHub.zip -d .
+            unzip -o StructuraTwin-Android-GitHub.zip -x ".github/workflows/*" -d .
             rm -f StructuraTwin-Android-GitHub.zip
             git config user.name "github-actions[bot]"
             git config user.email "github-actions[bot]@users.noreply.github.com"
