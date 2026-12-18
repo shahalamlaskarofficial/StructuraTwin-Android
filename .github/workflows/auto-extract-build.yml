@@ -16,17 +16,17 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Extract StructuraTwin-Android-GitHub.zip
+      - name: Auto-fix Kotlin syntax
         run: |
-          if [ -f "StructuraTwin-Android-GitHub.zip" ]; then
-            unzip -o StructuraTwin-Android-GitHub.zip -x ".github/workflows/*" -d .
-            rm -f StructuraTwin-Android-GitHub.zip
-            git config user.name "github-actions[bot]"
-            git config user.email "github-actions[bot]@users.noreply.github.com"
-            git add -A
-            git diff --cached --quiet || git commit -m "Auto-extract StructuraTwin source"
-            git push
-          fi
+          python3 - << 'EOF'
+          p1 = "app/src/main/java/com/structuratwin/app/export/ExportManager.kt"
+          s1 = open(p1).read().replace(r'""${it.replace(""", """")}""', r'"\"${it.replace("\"", "\"\"")}\""')
+          open(p1, "w").write(s1)
+
+          p2 = "app/src/main/java/com/structuratwin/app/ui/viewmodel/MainViewModel.kt"
+          s2 = open(p2).read().replace('val (file, mime): Pair<File, String> = when (format) {', 'val (file, mime) = when (format) {')
+          open(p2, "w").write(s2)
+          EOF
 
       - name: Set up JDK 17
         uses: actions/setup-java@v4
